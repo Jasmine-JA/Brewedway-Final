@@ -1,0 +1,140 @@
+/* Toast.css - Beautiful notification system */
+
+.toastContainer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 100%);
+  color: #fff;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 
+    0 6px 24px rgba(139, 90, 43, 0.35),
+    0 3px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-width: 280px;
+  max-width: 400px;
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  pointer-events: auto;
+  animation: toastSlideIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast.toastExit {
+  animation: toastSlideOut 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+}
+
+.toastIcon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toastIcon svg {
+  width: 20px;
+  height: 20px;
+  color: #fff;
+}
+
+.toastContent {
+  flex: 1;
+}
+
+.toastMessage {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.toastSubtext {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+/* Success variant */
+.toast.success {
+  background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+}
+
+/* Error variant */
+.toast.error {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+/* Info variant */
+.toast.info {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+/* Cart variant */
+.toast.cart {
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 100%);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .toast {
+    min-width: 260px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  
+  .toastIcon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .toastIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .toastMessage {
+    font-size: 0.85rem;
+  }
+  
+  .toastSubtext {
+    font-size: 0.7rem;
+  }
+}

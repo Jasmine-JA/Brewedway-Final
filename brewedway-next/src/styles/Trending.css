@@ -1,0 +1,792 @@
+/* Trending Styles - Brewedway */
+/* Removed old font import to use App.css global import */
+
+* {
+  box-sizing: border-box;
+}
+
+/* ========== TRENDING PAGE STYLES ========== */
+.trendingContainer {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f0e8 0%, #ebe3d5 100%);
+  /* Font inherits from body (Roboto) */
+}
+
+/* Navigation - Shared with Dashboard */
+.dashboardNav {
+  background: #fff;
+  border-bottom: 1px solid #e8e0d5;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(139, 90, 43, 0.06);
+}
+
+.navContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.875rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navLogo {
+  width: 36px;
+  height: 36px;
+  color: #8B5A2B;
+}
+
+.navTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4a3728;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.navTagline {
+  font-size: 0.7rem;
+  color: #9a8a7a;
+  margin: 0;
+  margin-top: -2px;
+  font-style: italic;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navLink {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b5344;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.2s;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.navLink:hover {
+  color: #8B5A2B;
+  background: rgba(139, 90, 43, 0.05);
+}
+
+.navLink.active {
+  color: #8B5A2B;
+  font-weight: 600;
+}
+
+.cartBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1.5px solid #8B5A2B;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #8B5A2B;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+}
+
+.cartBtn:hover {
+  background: #8B5A2B;
+  color: #fff;
+}
+
+.accountBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  color: #6b5344;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.accountBtn:hover {
+  color: #8B5A2B;
+}
+
+/* Trending Content */
+.trendingContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.trendingHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.trendingTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #4a3728;
+  margin: 0 0 0.5rem;
+}
+
+.trendingSubtitle {
+  font-size: 1.1rem;
+  color: #8a7a6a;
+  margin: 0;
+}
+
+/* Category Filter */
+.trendingFilters {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  padding: 0.6rem 1.25rem;
+  background: #fff;
+  border: 1.5px solid #e0d6cc;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b5344;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.filterBtn:hover {
+  border-color: #c4b4a4;
+  background: #faf8f5;
+}
+
+.filterBtn.active {
+  background: #8B5A2B;
+  border-color: #8B5A2B;
+  color: #fff;
+}
+
+/* Trending Grid */
+.trendingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.trendingCard {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(139, 90, 43, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.trendingCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.15);
+}
+
+/* ======== CARD HEADER SECTION ======== */
+.trendingCardHeader {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #8B5A2B; /* Fallback */
+  transition: background 0.3s ease;
+  color: #fff;
+}
+
+/* Header Backgrounds */
+.trendingCardHeader.hot {
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 50%, #C19A6B 100%);
+}
+
+.trendingCardHeader.cold {
+  background: linear-gradient(135deg, #2b5876 0%, #4e93bd 100%);
+}
+
+.celebrityAvatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.celebrityAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.celebrityInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.celebrityName {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.celebrityTitle {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.verifiedBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* Card Body */
+.trendingCardBody {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.drinkName {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4a3728;
+  margin: 0 0 0.5rem;
+}
+
+.drinkTagline {
+  font-style: italic;
+  color: #8a7a6a;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+/* Drink Specs */
+.drinkSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.specTag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: #f5f0e8;
+  color: #6b5344;
+  display: flex;
+  align-items: center;
+}
+
+.specTag.highlight {
+  background: #fff0e0;
+  color: #c25e00;
+}
+
+.specTag.cold {
+  background: #e0f0ff;
+  color: #0066cc;
+}
+
+/* Drink Footer */
+.drinkFooter {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.5rem;
+}
+
+.drinkPrice {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #4a3728;
+}
+
+.drinkOrders {
+  font-size: 0.8rem;
+  color: #8a7a6a;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Action Buttons */
+.cardActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed #e8e0d5;
+}
+
+.actionBtn {
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Small Cart Button */
+.cartBtn-sm {
+  padding: 0.6rem;
+  background: #f5f0e8;
+  color: #8B5A2B;
+  flex-shrink: 0;
+}
+
+.cartBtn-sm:hover {
+  background: #e8e0d5;
+  color: #6b4521;
+}
+
+/* Try It Button */
+.tryBtn {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  padding: 0.6rem 1rem;
+}
+
+/* Hot Drink Button - Matches Header Brown */
+.tryBtn.hot {
+  background: linear-gradient(135deg, #8B5A2B 0%, #C19A6B 100%);
+  box-shadow: 0 4px 12px rgba(139, 90, 43, 0.25);
+}
+
+.tryBtn.hot:hover {
+  box-shadow: 0 6px 15px rgba(139, 90, 43, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Cold Drink Button - Matches Header Blue */
+.tryBtn.cold {
+  background: linear-gradient(135deg, #2b5876 0%, #4e93bd 100%);
+  box-shadow: 0 4px 12px rgba(43, 88, 118, 0.25);
+}
+
+.tryBtn.cold:hover {
+  box-shadow: 0 6px 15px rgba(43, 88, 118, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.dashboardFooter {
+  text-align: center;
+  padding: 2rem;
+  color: #9a8a7a;
+  font-size: 0.85rem;
+  border-top: 1px solid #e8e0d5;
+  margin-top: 3rem;
+}
+
+/* ========== DRINK DETAIL VIEW STYLES ========== */
+.drinkDetailContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: calc(100vh - 200px);
+}
+
+.drinkDetailContent {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.backToTrendingBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #e0d6cc;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #8B5A2B;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+  margin-bottom: 1.5rem;
+}
+
+.backToTrendingBtn:hover {
+  background: #faf8f5;
+  border-color: #8B5A2B;
+  transform: translateX(-4px);
+}
+
+.drinkDetailCard {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.12);
+}
+
+.drinkDetailHeader {
+  padding: 3rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 50%, #C19A6B 100%);
+  color: #fff;
+}
+
+.drinkDetailHeader.cold {
+  background: linear-gradient(135deg, #2b5876 0%, #4e93bd 100%);
+}
+
+.celebrityAvatarLarge {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.celebrityDetailInfo {
+  flex: 1;
+}
+
+.celebrityNameLarge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.celebrityTitleLarge {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 1rem;
+}
+
+.verifiedBadgeLarge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  color: #fff;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.drinkDetailBody {
+  padding: 2.5rem;
+}
+
+.drinkDetailName {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #4a3728;
+  margin: 0 0 0.5rem;
+}
+
+.drinkDetailTagline {
+  font-style: italic;
+  color: #8a7a6a;
+  font-size: 1.1rem;
+  margin: 0 0 2rem;
+}
+
+.drinkDetailPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.priceLabel {
+  font-size: 1rem;
+  color: #8a7a6a;
+  font-weight: 500;
+}
+
+.priceValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #8B5A2B;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.drinkDetailStats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.statBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.25rem;
+  background: #f5f0e8;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6b5344;
+}
+
+/* Ingredients Section */
+.ingredientsSection {
+  background: #faf8f5;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4a3728;
+  margin: 0 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ingredientGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.ingredientItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ingredientItem.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.ingredientLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #8a7a6a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ingredientValue {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #4a3728;
+}
+
+.ingredientTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ingredientTag {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 100%);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(139, 90, 43, 0.2);
+}
+
+/* Action Buttons */
+.detailActionButtons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.detailAddToCartBtn {
+  flex: 1;
+  min-width: 200px;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border: 2px solid #8B5A2B;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #8B5A2B;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.detailAddToCartBtn:hover {
+  background: #8B5A2B;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(139, 90, 43, 0.25);
+}
+
+.detailTryBtn {
+  flex: 2;
+  min-width: 250px;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.detailTryBtn.hot {
+  background: linear-gradient(135deg, #8B5A2B 0%, #C19A6B 100%);
+  box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+}
+
+.detailTryBtn.cold {
+  background: linear-gradient(135deg, #2b5876 0%, #4e93bd 100%);
+  box-shadow: 0 4px 15px rgba(43, 88, 118, 0.3);
+}
+
+.detailTryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 90, 43, 0.4);
+}
+
+.detailTryBtn.cold:hover {
+  box-shadow: 0 6px 20px rgba(43, 88, 118, 0.4);
+}
+
+/* Responsive Design for Detail View */
+@media (max-width: 768px) {
+  .drinkDetailContainer {
+    padding: 1.5rem 1rem;
+  }
+
+  .drinkDetailHeader {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .celebrityAvatarLarge {
+    width: 100px;
+    height: 100px;
+    font-size: 3rem;
+  }
+
+  .celebrityNameLarge {
+    font-size: 1.5rem;
+  }
+
+  .drinkDetailBody {
+    padding: 1.5rem;
+  }
+
+  .drinkDetailName {
+    font-size: 1.5rem;
+  }
+
+  .priceValue {
+    font-size: 2rem;
+  }
+
+  .ingredientGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .detailActionButtons {
+    flex-direction: column;
+  }
+
+  .detailAddToCartBtn,
+  .detailTryBtn {
+    width: 100%;
+    min-width: 0;
+  }
+}

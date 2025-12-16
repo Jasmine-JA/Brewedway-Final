@@ -1,0 +1,248 @@
+/* Login.css - Brewedway */
+
+.authContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f0e8 0%, #ebe3d5 50%, #d4c4a8 100%);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decoration */
+.authContainer::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139, 90, 43, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.authContainer::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(193, 154, 107, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.authCard {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 10px 40px rgba(139, 90, 43, 0.12);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.authHeader {
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 50%, #C19A6B 100%);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.authHeader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #C19A6B, #D4A574, #C19A6B);
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+}
+
+.logoIcon {
+  width: 42px;
+  height: 42px;
+  color: #fff;
+}
+
+.brandName {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin: 0.5rem 0 0;
+  font-style: italic;
+}
+
+.authContent {
+  padding: 2.5rem 2rem 2rem;
+  background: #fff;
+}
+
+.authTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #4a3728;
+  margin: 0 0 1.75rem;
+  text-align: center;
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6b5344;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: #faf8f5;
+  border: 1.5px solid #e8e0d5;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: 'Roboto', sans-serif;
+  color: #4a3728;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.formInput::placeholder {
+  color: #b5a99a;
+}
+
+.formInput:hover {
+  border-color: #d4c4a8;
+}
+
+.formInput:focus {
+  border-color: #8B5A2B;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(139, 90, 43, 0.1);
+}
+
+.errorText {
+  color: #c0392b;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #8B5A2B 0%, #A0522D 100%);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 90, 43, 0.4);
+  background: linear-gradient(135deg, #9B6A3B 0%, #B0623D 100%);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+}
+
+.formFooter {
+  text-align: center;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f0ebe4;
+}
+
+.footerText {
+  color: #7a6a5a;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.linkBtn {
+  background: none;
+  border: none;
+  color: #8B5A2B;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.9rem;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.2s ease;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.linkBtn:hover {
+  color: #6B4423;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .authContainer {
+    padding: 1rem;
+  }
+  
+  .authCard {
+    border-radius: 20px;
+  }
+  
+  .authHeader {
+    padding: 2rem 1.5rem 1.75rem;
+  }
+  
+  .authContent {
+    padding: 2rem 1.5rem;
+  }
+  
+  .brandName {
+    font-size: 1.6rem;
+  }
+  
+  .authTitle {
+    font-size: 1.4rem;
+  }
+}
